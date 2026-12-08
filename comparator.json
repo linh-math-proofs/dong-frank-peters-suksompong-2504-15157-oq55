@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [
+    "DFPS2504.answer_ci",
+    "DFPS2504.answer_vi"
+  ],
+  "theorem_names": [
+    "DFPS2504.main_target"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

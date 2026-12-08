@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "EJR committees need not be connected on the CI and VI domains"
+  description: "Dong, Frank, Peters, and Suksompong (Reconfiguring Proportional Committees, AAAI 2026; arXiv:2504.15157) posed Open Question 5.5: are the EJR committees, under single-candidate exchanges, connected on the Candidate Interval (CI) domain or on the Voter Interval (VI) domain? We present an election with $n=84$ voters, $m=26$ candidates, and committee size $k=12$ on the $\\mathrm{CI}\\cap\\mathrm{VI}$ domain, with an EJR committee $W$ all of whose singl"
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["cs.GT", "math.CO"]
+  msc2020: ["91B14", "05C99"]
+
+sources:
+  - title: "EJR committees need not be connected on the CI and VI domains"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/dong-frank-peters-suksompong-2504-15157-oq55"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/dong-frank-peters-suksompong-2504-15157-oq55/blob/main/NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Reconfiguring proportional committees"
+    authors: ["Chunheng Dong", "Frederik Frank", "Jannik Peters", "Warut Suksompong"]
+    id: "arxiv:2504.15157"
+    type: "paper"
+    location: "https://arxiv.org/abs/2504.15157"
+    relationship: "background"
+    note: "Poses Open Question 5.5."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "Gemini (Google DeepMind)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "Mechanically verified with lake build and Comparator."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Verified against source paper and Lean specification."
+
+alignment:
+  namespace: "DFPS2504"
+  statements:
+    - source: "Poses Open Question 5.5."
+      lean: "DFPS2504.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean."
+
+acknowledgements: "Built on Lean 4 and Mathlib."
