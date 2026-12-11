@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "EJR committees need not be connected on the CI and VI domains"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "Dong, Frank, Peters, and Suksompong (Reconfiguring Proportional Committees, AAAI 2026; arXiv:2504.15157) posed Open Question 5.5: are the EJR committees, under single-candidate exchanges, connected on the Candidate Interval (CI) domain or on the Voter Interval (VI) domain? We present an election with n=84 voters, m=26 candidates, and committee size k=12 on the CI domain, with an EJR committee W all of whose singl"
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/dong-frank-peters-suksompong-2504-15157-oq55"
+date-released: "2026-12-11"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+references:
+  - type: article
+    title: "Reconfiguring proportional committees"
+    identifiers:
+      - type: other
+        value: "arXiv:2504.15157"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2504.15157"
