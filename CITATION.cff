@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "EJR committees need not be connected on the CI and VI domains"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
@@ -17,7 +18,17 @@ keywords:
   - "formal verification"
 references:
   - type: article
-    title: "Reconfiguring proportional committees"
+    title: "Reconfiguring Proportional Committees"
+    authors:
+      - given-names: "Chris"
+        family-names: "Dong"
+      - given-names: "Fabian"
+        family-names: "Frank"
+      - given-names: "Jannik"
+        family-names: "Peters"
+      - given-names: "Warut"
+        family-names: "Suksompong"
+    year: 2025
     identifiers:
       - type: other
         value: "arXiv:2504.15157"
