@@ -1,7 +1,8 @@
-# Review guide: EJR committees need not be connected on the CI and VI domains
+# Review guide: Disconnected Extended Justified Representation Committees on Interval Domains
 
-This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`NOTE.pdf`](NOTE.pdf).
+This guide is for human readers auditing the formalization on GitHub without installing Lean. The accompanying mathematical exposition is in [`RESEARCH_NOTE.pdf`](RESEARCH_NOTE.pdf).
 
+- **Permanent archive (Zenodo Concept DOI):** [https://doi.org/10.5281/zenodo.24963007](https://doi.org/10.5281/zenodo.24963007)
 - **Source problem:** [arXiv:2504.15157](https://arxiv.org/abs/2504.15157)
 - **Pinned toolchain:** `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea1`
 
@@ -19,7 +20,7 @@ A single standalone specification file, [`Challenge.lean`](Challenge.lean), fixe
 
 - **Target theorem(s):** `DFPS2504.main_target`
 - **Exported answer/definition(s):** `DFPS2504.answer_ci`, `DFPS2504.answer_vi`
-- **Permitted axioms:** `propext, Classical.choice, Quot.sound`
+- **Permitted axioms:** `propext, Quot.sound, Classical.choice`
 
 ### Verbatim `Challenge.lean`
 
@@ -266,10 +267,40 @@ end
 
 ## 2. Dictionary to the paper and mechanization boundary
 
-- **Formalized scope:** Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound).
-- **Statement divergences from source paper:** None.
+| Lean | Paper |
+|---|---|
+| `DFPS2504.ApprovalProfile` | Approval profile A = (A_v)_{v in N} assigning each voter v in {0, ..., n-1} a ballot A_v subseteq C |
+| `DFPS2504.IsCommittee` | Committee U subseteq C of target size |U| = k |
+| `DFPS2504.commonApprovals` | Common approval set ⋂_{v in N'} A_v of a voter group N' subseteq N |
+| `DFPS2504.IsLarge` | l-large voter group: |N'| >= l * (n / k), encoded as l * n <= k * |N'| |
+| `DFPS2504.IsCohesive` | l-cohesive voter group: l-large and |⋂_{v in N'} A_v| >= l |
+| `DFPS2504.SatisfiesEJR` | Extended justified representation (EJR): every l-cohesive group (l >= 1) contains a voter v with |A_v ∩ U| >= l |
+| `DFPS2504.InEJR` | Membership U in EJR(A, k): committee of size k satisfying EJR |
+| `DFPS2504.ConnectedByPath` | Single-swap reconfiguration path W = W_0, ..., W_t = W' inside S with d(W_i, W_{i+1}) = 1 |
+| `DFPS2504.IsSwapConnected` | Connectedness of the single-swap reconfiguration graph of a committee family S |
+| `DFPS2504.IsCandidateInterval` | Candidate interval (CI) domain: candidate ordering under which every ballot is an interval |
+| `DFPS2504.IsVoterInterval` | Voter interval (VI) domain: voter ordering under which every candidate support N_c is an interval |
+| `DFPS2504.EJRConnectedOnCI` | CI part of Open Question 5.5: EJR(A, k) is swap-connected for every CI election |
+| `DFPS2504.EJRConnectedOnVI` | VI part of Open Question 5.5: EJR(A, k) is swap-connected for every VI election |
+| `DFPS2504.counterProfile` | Explicit 84-voter, 26-candidate simultaneous CI ∩ VI counterexample profile (compressed to m = 22 in the Research Note) |
+| `DFPS2504.commW` | Isolated size-12 EJR committee W (degree 0 in EJR(A, 12)) |
+| `DFPS2504.commH` | Second distinct size-12 EJR committee H != W |
+| `DFPS2504.counterProfile_isCI` | CI membership of counterProfile (Proposition 2, CI half) |
+| `DFPS2504.counterProfile_isVI` | VI membership of counterProfile (Proposition 2, VI half) |
+| `DFPS2504.commW_inEJR` | Admissibility W in EJR(A, 12) (Lemma 3 for W) |
+| `DFPS2504.commH_inEJR` | Admissibility H in EJR(A, 12) (Lemma 3 for H) |
+| `DFPS2504.commW_isolated` | Every single-swap neighbor W' of W violates EJR (Lemma 4) |
+| `DFPS2504.answer_ci` | Boolean witness false (negative answer to Open Question 5.5 on CI) |
+| `DFPS2504.answer_vi` | Boolean witness false (negative answer to Open Question 5.5 on VI) |
+| `DFPS2504.main_target` | Simultaneous negative resolution of Open Question 5.5 on CI and VI (Theorem 1) |
+
+- **Formalized scope:** Proves main_target with answer_ci := false and answer_vi := false, establishing ¬ EJRConnectedOnCI ∧ ¬ EJRConnectedOnVI across all n > 0, 0 < k <= m, and all CI or VI approval profiles A : Fin n -> Finset (Fin m), via the explicit palindromic (n = 84, m = 26, k = 12) counterexample counterProfile in CI ∩ VI with isolated EJR committee commW and distinct EJR committee commH. Independently verified via math-check using only standard Lean axioms (propext, Quot.sound, Classical.choice).
+- **Mechanization boundary:** The simultaneous negative resolution of Open Question 5.5 on both CI and VI (DFPS2504.main_target with answer_ci = false and answer_vi = false) is formally verified in Lean using only standard axioms across Defs.lean, CounterData.lean, InEJRProofs.lean, IsolationProof.lean, and Solution.lean via the explicit (n = 84, m = 26, k = 12) profile counterProfile, covering CI and VI membership under identity orderings, EJR admissibility of commW and commH, EJR failure of all 168 single-swap neighbors of commW, and disconnectedness of InEJR counterProfile 12. The compression to m = 22 (deleting four unrepresented candidates outside W ∪ H), the explicit radius-3 1D-Euclidean coordinates placing the profile in DUE ⊊ CI ∩ VI, and the strengthening to W, H in EJR+(A, 12) are proved analytically in prose in the Research Note.
+- **Statement divergences from source paper:** Three transparent differences between the archived Lean formalization and the Research Note: (1) The Lean formalization proves ¬ EJRConnectedOnCI ∧ ¬ EJRConnectedOnVI via the explicit 26-candidate counterexample counterProfile (n = 84, m = 26, k = 12), whereas the Research Note presents the compressed 22-candidate period-4 specialization obtained by deleting the four unrepresented candidates {2, 7, 18, 23} lying outside W ∪ H, which reduces the isolation proof from 168 swaps to a single closed formula plus palindromic reflection. (2) In Defs.lean, the l-large condition |N'| >= l * (n / k) is encoded exact-arithmetically as l * n <= k * |N'| and CI/VI are encoded via betweenness (proved equivalent to real division and closed-interval formulations in SanitySolution.lean). (3) The stronger domain containment A in DUE (via explicit radius-3 integer coordinates) and the stronger proportionality guarantee W, H in EJR+(A, 12) are proved analytically in prose in the Research Note and are not separately formalized in Solution.lean.
 
 ## 3. Proof architecture and module map
+
+Defs.lean defines approval profiles, l-cohesive groups, EJR, single-swap paths, CI, VI, and the target propositions EJRConnectedOnCI and EJRConnectedOnVI. CounterData.lean defines the 15-group (n = 84, m = 26) profile counterProfile, witness committees commW and commH, and proves counterProfile_isCI and counterProfile_isVI from endpoint monotonicity. InEJRProofs.lean bounds every candidate's support by 23 to rule out l >= 4 and proves commW_inEJR, commH_inEJR, and commW_ne_commH. IsolationProof.lean encodes the explicit violating cohesive groups (and their palindromic mirrors) to prove commW_isolated across all 168 single-swap neighbors and deduces not_swapConnected_of_isolated, which Solution.lean combines with counterProfile_isCI and counterProfile_isVI to close main_target.
 
 Total Lean source: **6 modules** (**898 lines**).
 

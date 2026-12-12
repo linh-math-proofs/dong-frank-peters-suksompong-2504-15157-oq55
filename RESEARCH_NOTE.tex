@@ -1,0 +1,265 @@
+\documentclass[reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[
+  hidelinks,
+  pdftitle={Disconnected Extended Justified Representation Committees on Interval Domains},
+  pdfauthor={Linh V. H. Le}
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\JR}{\mathrm{JR}}
+\newcommand{\EJR}{\mathrm{EJR}}
+\newcommand{\EJRp}{\mathrm{EJR+}}
+\newcommand{\CI}{\mathrm{CI}}
+\newcommand{\VI}{\mathrm{VI}}
+\newcommand{\DUE}{\mathrm{DUE}}
+
+\title[Disconnected EJR Committees on Interval Domains]{Disconnected Extended Justified Representation Committees on Interval Domains}
+
+\author{Linh V. H. Le}
+\address{Unaffiliated, USA}
+\email{vhlinhle@gmail.com}
+
+\begin{document}
+
+\begin{abstract}
+Dong, Frank, Peters, and Suksompong (AAAI 2026, Open Question~5.5) asked whether the single-swap reconfiguration graph of committees satisfying extended justified representation ($\EJR$) is always connected on the candidate interval ($\CI$) or voter interval ($\VI$) domain. We answer this question in the negative for both domains simultaneously. Explicitly, we construct a palindromic approval election with $84$ voters, $22$ candidates, and committee size $12$ that lies in Elkind and Lackner's strictly smaller dichotomous uniformly Euclidean domain ($\DUE \subsetneq \CI \cap \VI$), together with two distinct $\EJRp$ (hence $\EJR$) committees $W$ and $H$ such that every single-swap neighbor of $W$ violates $\EJR$. Thus neither $\EJR(A,k)$ nor $\EJRp(A,k)$ is guaranteed to be connected on $\CI$, $\VI$, or $\DUE$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Result}
+
+In approval-based multiwinner voting, the reconfiguration perspective introduced by Chen, Hatschka, and Simola~\cite{ChenHatschkaSimola2024} asks whether one committee can be transformed into another by replacing one candidate at a time while preserving a desired property at every intermediate step. Dong, Frank, Peters, and Suksompong~\cite{DongEtAl2026} initiated the study of reconfiguration under the proportional representation axioms of justified representation ($\JR$) and extended justified representation ($\EJR$) of Aziz et al.~\cite{AzizEtAl2017}, as well as the stronger axiom $\EJRp$ of Brill and Peters~\cite{BrillPeters2023}. On unrestricted approval profiles, they proved that both $\JR(A,k)$ and $\EJR(A,k)$ can contain $(k-2)$-isolated committees for every $k \ge 3$ \cite[Theorem~3.1 and Corollary~3.2]{DongEtAl2026}. Turning to restricted preference domains~\cite{ElkindLackner2015}, they showed that $\JR(A,k)$ is always connected on both the \emph{candidate interval} ($\CI$) and \emph{voter interval} ($\VI$) domains \cite[Theorems~5.1 and~5.2]{DongEtAl2026}. For $\EJR$, however, shortest-path connectivity already breaks down inside $\CI \cap \VI$ \cite[Proposition~5.4]{DongEtAl2026}, leading them to pose Open Question~5.5: \emph{Is the set of $\EJR$ committees connected on the $\CI$ or $\VI$ domain?}
+
+We resolve Open Question~5.5 in the negative on both domains at once, even inside Elkind and Lackner's strictly smaller \emph{dichotomous uniformly Euclidean} ($\DUE \subsetneq \CI \cap \VI$) domain~\cite{ElkindLackner2015}, and with both witness committees satisfying $\EJRp$. The obstruction is a one-dimensional \emph{heavy-block and bridge-voter lock}. Partitioning twenty interior candidates into period-$4$ pairs alternating between two committees $W$ and $H$ (which share two boundary seats), we place three disjoint $20$-voter heavy blocks---each one voter short of the $3$-quota $21$---coupled by ten singleton bridge voters whose ballots span three consecutive seats of $W$. Under $W$, every heavy block receives two seats and every bridge voter receives three, so every $3$-cohesive group must contain a bridge voter and is satisfied; under $H$, every heavy block receives at least three seats, satisfying all $3$-cohesive groups from the opposite side. Yet any single-candidate removal from $W$ either deprives a $1$-cohesive boundary block of its sole candidate or drops an overlapping bridge voter from three seats to two without bringing its paired heavy block up to three, triggering an immediate $3$-cohesive $\EJR$ violation.
+
+\begin{theorem}\label{thm:main}
+There exists an approval election $(A,k)$ with $n = 84$ voters, $m = 22$ candidates, and committee size $k = 12$ belonging to $\DUE$ (and hence to $\CI \cap \VI$), together with two distinct committees $W, H \in \EJRp(A,12) \subseteq \EJR(A,12)$, such that every committee $W'$ at swap distance $d(W,W') = 1$ violates $\EJR$. In particular, $W$ is isolated in both $\EJR(A,12)$ and $\EJRp(A,12)$, so neither set is connected on $\CI$, $\VI$, or $\DUE$.
+\end{theorem}
+
+We follow the definitions of \cite{DongEtAl2026}, indexing voters by $N = \{0,\dots,n-1\}$ and candidates by $C = \{0,\dots,m-1\}$ (0-based for clean modulo-$4$ arithmetic) and writing $[a,b] = \{c \in C : a \le c \le b\}$. For an approval profile $A = (A_v)_{v \in N}$ and committee size $k \in \{1,\dots,m\}$, a group $N' \subseteq N$ is \emph{$\ell$-large} ($\ell \ge 1$) if $|N'| \ge \ell(n/k)$, and \emph{$\ell$-cohesive} if in addition $|\bigcap_{v \in N'} A_v| \ge \ell$. A committee $U \subseteq C$ of size $k$ belongs to $\EJR(A,k)$ if every $\ell$-cohesive group $N'$ contains a voter $v$ with $|A_v \cap U| \ge \ell$, and belongs to $\EJRp(A,k)$ if no candidate $c \in C \setminus U$ and integer $\ell \ge 1$ admit at least $\ell(n/k)$ voters approving $c$ who each have $|A_v \cap U| < \ell$~\cite{BrillPeters2023}. Two committees $U, U'$ are adjacent in the single-swap reconfiguration graph if $d(U,U') = |U \setminus U'| = 1$.
+
+\section{The Period-$4$ Construction and Admissibility}
+
+Fix $n = 84$, $m = 22$, and $k = 12$, so the exact quota is $n/k = 7$ and a voter group $N' \subseteq N$ is $\ell$-large if and only if $|N'| \ge 7\ell$. Partition the interior candidates $\{1,\dots,20\}$ by residue modulo~$4$ while sharing the two boundary seats $\{0,21\}$ to define two size-$12$ committees:
+\begin{align*}
+H &= \{c \in C : c \bmod 4 \in \{0,1\}\} = \{0,1,4,5,8,9,12,13,16,17,20,21\}, \\
+W &= \{0,21\} \cup \{c \in C : c \bmod 4 \in \{2,3\}\} = \{0,2,3,6,7,10,11,14,15,18,19,21\}.
+\end{align*}
+Then $|W| = |H| = 12$, $W \neq H$ ($1 \in H \setminus W$), $W \cap H = \{0,21\}$, and $W \cup H = C$. Enumerate the elements of $W$ in increasing order as
+\[
+(w_0, w_1, \dots, w_{11}) = (0, 2, 3, 6, 7, 10, 11, 14, 15, 18, 19, 21).
+\]
+We build $A$ from fifteen voter blocks totaling $7 + 7 + 3 \cdot 20 + 10 \cdot 1 = 84$ voters:
+\begin{itemize}
+  \item two \emph{boundary blocks} $E_0, E_1$ of $7$ voters each, with ballots $I_{E_0} = [0,0]$ and $I_{E_1} = [21,21]$;
+  \item three \emph{heavy blocks} $B_r$ ($r \in \{0,1,2\}$) of $20$ voters each, with ballots
+  \[
+  J_r = [w_{4r}+1,\; w_{4r+3}-1] \qquad (J_0 = [1,5],\; J_1 = [8,13],\; J_2 = [16,20]);
+  \]
+  \item ten \emph{singleton bridge blocks} $S_i$ ($i \in \{0,\dots,9\}$) of $1$ voter each, with ballots $K_i = [w_i, w_{i+2}]$.
+\end{itemize}
+Ordering these fifteen blocks along $N = \{0,\dots,83\}$ by non-decreasing endpoints $(a_g, b_g)$ yields the contiguous voter slices $G_0, \dots, G_{14}$ listed in Table~\ref{tab:profile} and illustrated in Figure~\ref{fig:profile}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The fifteen contiguous voter blocks $G_0,\dots,G_{14}$ of the $(n=84, m=22, k=12)$ election $(A,12)$, with ballot intervals and intersection counts with $W$ and $H$.}
+\label{tab:profile}
+\begin{tabular}{@{}lllclll@{}}
+\toprule
+Group & Block & Voter indices & Size & Ballot $[a_g,b_g]$ & $A_v \cap W$ (size) & $A_v \cap H$ (size) \\
+\midrule
+$G_0$ & $E_0$ & $0\text{--}6$ & $7$ & $[0,0]$ & $\{0\}$ ($1$) & $\{0\}$ ($1$) \\
+$G_1$ & $S_0$ & $7$ & $1$ & $[0,3]$ & $\{0,2,3\}$ ($3$) & $\{0,1\}$ ($2$) \\
+$G_2$ & $B_0$ & $8\text{--}27$ & $20$ & $[1,5]$ & $\{2,3\}$ ($2$) & $\{1,4,5\}$ ($3$) \\
+$G_3$ & $S_1$ & $28$ & $1$ & $[2,6]$ & $\{2,3,6\}$ ($3$) & $\{4,5\}$ ($2$) \\
+$G_4$ & $S_2$ & $29$ & $1$ & $[3,7]$ & $\{3,6,7\}$ ($3$) & $\{4,5\}$ ($2$) \\
+$G_5$ & $S_3$ & $30$ & $1$ & $[6,10]$ & $\{6,7,10\}$ ($3$) & $\{8,9\}$ ($2$) \\
+$G_6$ & $S_4$ & $31$ & $1$ & $[7,11]$ & $\{7,10,11\}$ ($3$) & $\{8,9\}$ ($2$) \\
+$G_7$ & $B_1$ & $32\text{--}51$ & $20$ & $[8,13]$ & $\{10,11\}$ ($2$) & $\{8,9,12,13\}$ ($4$) \\
+$G_8$ & $S_5$ & $52$ & $1$ & $[10,14]$ & $\{10,11,14\}$ ($3$) & $\{12,13\}$ ($2$) \\
+$G_9$ & $S_6$ & $53$ & $1$ & $[11,15]$ & $\{11,14,15\}$ ($3$) & $\{12,13\}$ ($2$) \\
+$G_{10}$ & $S_7$ & $54$ & $1$ & $[14,18]$ & $\{14,15,18\}$ ($3$) & $\{16,17\}$ ($2$) \\
+$G_{11}$ & $S_8$ & $55$ & $1$ & $[15,19]$ & $\{15,18,19\}$ ($3$) & $\{16,17\}$ ($2$) \\
+$G_{12}$ & $B_2$ & $56\text{--}75$ & $20$ & $[16,20]$ & $\{18,19\}$ ($2$) & $\{16,17,20\}$ ($3$) \\
+$G_{13}$ & $S_9$ & $76$ & $1$ & $[18,21]$ & $\{18,19,21\}$ ($3$) & $\{20,21\}$ ($2$) \\
+$G_{14}$ & $E_1$ & $77\text{--}83$ & $7$ & $[21,21]$ & $\{21\}$ ($1$) & $\{21\}$ ($1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.52cm, y=0.38cm, font=\scriptsize]
+  % Candidate axis
+  \draw[gray!60] (-0.4,0) -- (21.4,0);
+  \foreach \c in {0,...,21} {
+    \node[below=4pt] at (\c,0) {$\c$};
+  }
+  % Color candidates: shared (black square), W-only (filled circle), H-only (open circle)
+  \foreach \c in {0,21} {
+    \fill[black] (\c-0.16,-0.16) rectangle (\c+0.16,0.16);
+  }
+  \foreach \c in {2,3,6,7,10,11,14,15,18,19} {
+    \fill[black] (\c,0) circle (2.2pt);
+  }
+  \foreach \c in {1,4,5,8,9,12,13,16,17,20} {
+    \fill[white] (\c,0) circle (2.2pt);
+    \draw[black, thick] (\c,0) circle (2.2pt);
+  }
+
+  % Heavy blocks (thick bars)
+  \draw[line width=2.4pt] (1,1.3) -- (5,1.3) node[midway, above=1pt] {$B_0$ (20)};
+  \draw[line width=2.4pt] (8,1.3) -- (13,1.3) node[midway, above=1pt] {$B_1$ (20)};
+  \draw[line width=2.4pt] (16,1.3) -- (20,1.3) node[midway, above=1pt] {$B_2$ (20)};
+
+  % Boundary blocks
+  \fill[black] (0,1.3) circle (2pt) node[above=2pt] {$E_0$ (7)};
+  \fill[black] (21,1.3) circle (2pt) node[above=2pt] {$E_1$ (7)};
+
+  % Singleton bridge intervals (staggered on 3 rows)
+  \draw[thick] (0,3.2) -- (3,3.2) node[midway, above=0pt] {$S_0$};
+  \draw[thick] (2,4.3) -- (6,4.3) node[midway, above=0pt] {$S_1$};
+  \draw[thick] (3,5.4) -- (7,5.4) node[midway, above=0pt] {$S_2$};
+  \draw[thick] (6,3.2) -- (10,3.2) node[midway, above=0pt] {$S_3$};
+  \draw[thick] (7,4.3) -- (11,4.3) node[midway, above=0pt] {$S_4$};
+  \draw[thick] (10,5.4) -- (14,5.4) node[midway, above=0pt] {$S_5$};
+  \draw[thick] (11,3.2) -- (15,3.2) node[midway, above=0pt] {$S_6$};
+  \draw[thick] (14,4.3) -- (18,4.3) node[midway, above=0pt] {$S_7$};
+  \draw[thick] (15,5.4) -- (19,5.4) node[midway, above=0pt] {$S_8$};
+  \draw[thick] (18,3.2) -- (21,3.2) node[midway, above=0pt] {$S_9$};
+
+  % Legend
+  \fill[black] (2.2,-2.2) rectangle (2.52,-1.88);
+  \node[right] at (2.6,-2.04) {$W \cap H$};
+  \fill[black] (6.8,-2.04) circle (2.2pt);
+  \node[right] at (7.1,-2.04) {$W \setminus H$};
+  \fill[white] (11.6,-2.04) circle (2.2pt);
+  \draw[black, thick] (11.6,-2.04) circle (2.2pt);
+  \node[right] at (11.9,-2.04) {$H \setminus W$};
+  \draw[line width=2.4pt] (16.1,-2.04) -- (17.1,-2.04);
+  \node[right] at (17.2,-2.04) {heavy $B_r$};
+\end{tikzpicture}
+\caption{Candidate axis $C = \{0,\dots,21\}$ showing the period-$4$ partition $W \cup H$, the boundary blocks $E_0,E_1$, the three disjoint heavy blocks $B_0,B_1,B_2$, and the ten singleton bridges $S_0,\dots,S_9$.}
+\label{fig:profile}
+\end{figure}
+
+The intersection counts in Table~\ref{tab:profile} follow directly from the parametric formulas: since $w_0 < \dots < w_{11}$ are the sorted elements of $W$, we have $I_{E_0} \cap W = \{w_0\}$, $I_{E_1} \cap W = \{w_{11}\}$, $J_r \cap W = \{w_{4r+1}, w_{4r+2}\}$ (size~$2$) for $r \in \{0,1,2\}$, and $K_i \cap W = \{w_i, w_{i+1}, w_{i+2}\}$ (size~$3$) for $0 \le i \le 9$. Because $W \cup H = C$ and $W \cap H = \{0,21\}$, every $I \subseteq C$ satisfies $|I \cap H| = |I| - |I \cap W| + |I \cap \{0,21\}|$, giving $|I_{E_0} \cap H| = |I_{E_1} \cap H| = 1$, $|K_i \cap H| = 2$ for all $i$ (as $|K_i| = 4$ with one boundary point when $i \in \{0,9\}$, and $w_{i+2} - w_i = 4$ with no boundary point when $1 \le i \le 8$), $|J_0 \cap H| = |J_2 \cap H| = 3$, and $|J_1 \cap H| = 4$.
+
+The election $(A,12)$ is also palindromic under the involutions $\rho_N(v) = 83 - v$ on $N$ and $\rho_C(c) = 21 - c$ on $C$. Since $(21 - c) \bmod 4 = (1 - (c \bmod 4)) \bmod 4$, $\rho_C$ fixes both $H$ and $W$ with $\rho_C(w_j) = w_{11 - j}$ for $0 \le j \le 11$. It follows that $\rho_C(I_{E_0}) = I_{E_1}$, $\rho_C(J_r) = J_{2 - r}$, and $\rho_C(K_i) = K_{9 - i}$, while $\rho_N$ maps $G_g$ bijectively onto $G_{14 - g}$, so
+\begin{equation}\label{eq:palindrome}
+\rho_C(c) \in A_{\rho_N(v)} \iff c \in A_v \qquad \text{for all } v \in N,\; c \in C.
+\end{equation}
+
+We now verify domain membership and proportionality of $W$ and $H$.
+
+\begin{proposition}\label{prop:domain}
+The approval profile $A$ belongs to $\DUE$, and hence to $\CI \cap \VI$.
+\end{proposition}
+
+\begin{proof}
+Place the candidates $0,\dots,21$ at the strictly increasing integer coordinates
+\[
+(y_0,\dots,y_{21}) = (0, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 16, 17, 18, 19, 21, 23, 24, 25, 26, 27, 30)
+\]
+and every voter in block $G_g$ ($0 \le g \le 14$) at
+\[
+(x_0,\dots,x_{14}) = (-1, 2, 4, 7, 8, 11, 13, 15, 17, 19, 22, 23, 26, 28, 31).
+\]
+Direct inspection of the extreme entries of each interval in Table~\ref{tab:profile} confirms $y_{a_g} \ge x_g - 3 > y_{a_g - 1}$ (when $a_g > 0$) and $y_{b_g} \le x_g + 3 < y_{b_g + 1}$ (when $b_g < 21$), so $[a_g, b_g] = \{c \in C : |x_g - y_c| \le 3\}$ for all $0 \le g \le 14$. Because both $(y_c)$ and $(x_g)$ are strictly increasing, this radius-$3$ realization places $A$ directly in $\DUE$, and therefore in $\CI \cap \VI$ under the identity orderings of $C$ and $N$~\cite{ElkindLackner2015}.
+\end{proof}
+
+Next, we verify that both $W$ and $H$ satisfy $\EJRp$ (and therefore $\EJR$). The key count is that no candidate is approved by more than $23$ voters, which rules out all $\ell \ge 4$ demands while leaving $\ell = 3$ controlled on opposite sides by the heavy blocks and singleton bridges.
+
+\begin{lemma}\label{lem:ejr}
+Both $W$ and $H$ belong to $\EJRp(A,12)$, and hence to $\EJR(A,12)$.
+\end{lemma}
+
+\begin{proof}
+We first bound the support size $|N_c| = |\{v \in N : c \in A_v\}|$ of every candidate $c \in C$. For $c = 0$ (resp.\ $c = 21$), only $E_0$ and $S_0$ (resp.\ $E_1$ and $S_9$) approve $c$, giving $|N_c| = 7 + 1 = 8$. For $1 \le c \le 20$, let $N_{\mathrm{heavy}} = B_0 \cup B_1 \cup B_2$ and $N_{\mathrm{bridge}} = \bigcup_{i=0}^9 S_i$, so that $N_{\mathrm{mid}} = N \setminus (E_0 \cup E_1) = N_{\mathrm{heavy}} \sqcup N_{\mathrm{bridge}}$. Because $J_0 = [1,5]$, $J_1 = [8,13]$, and $J_2 = [16,20]$ are pairwise disjoint, $c$ belongs to at most one $J_r$, contributing at most $20$ voters from $N_{\mathrm{heavy}}$. For the bridges, let $j_c = \max\{j \in \{0,\dots,11\} : w_j \le c\}$. If $c \in K_i = [w_i, w_{i+2}]$, then $w_i \le c$ forces $i \le j_c$, while $c \le w_{i+2}$ rules out $i + 2 < j_c$ (since $w_{i+2} < w_{j_c} \le c$), leaving at most the three indices $i \in \{j_c - 2, j_c - 1, j_c\}$. Hence $|N_c| \le 20 + 3 = 23$ for every $c \in C$.
+
+Now fix $U \in \{W, H\}$, an unselected candidate $c \in C \setminus U$, and an integer $\ell \ge 1$, and set $N_{c,\ell}(U) = \{v \in N_c : |A_v \cap U| < \ell\}$. Since $W \cap H = \{0,21\}$, we have $c \notin \{0,21\}$, so no voter in $E_0 \cup E_1$ approves $c$ and $N_{c,\ell}(U) \subseteq N_{\mathrm{mid}}$. For $\ell \in \{1,2\}$, every voter $v \in N_{\mathrm{mid}}$ satisfies $|A_v \cap W| \ge 2$ and $|A_v \cap H| \ge 2$, so $N_{c,\ell}(U) = \emptyset$. For $\ell = 3$, every bridge voter has $|A_v \cap W| = 3$, whence $N_{c,3}(W) \subseteq N_c \cap N_{\mathrm{heavy}}$ has size at most $20 < 21 = 7 \cdot 3$ by disjointness of $J_0, J_1, J_2$; conversely, every heavy voter has $|A_v \cap H| \in \{3,4\}$, whence $N_{c,3}(H) \subseteq N_c \cap N_{\mathrm{bridge}}$ has size at most $3 < 21$. Finally, for $\ell \ge 4$, the support bound gives $|N_{c,\ell}(U)| \le |N_c| \le 23 < 28 \le 7\ell$. Thus $W, H \in \EJRp(A,12)$. Since $\EJRp \subseteq \EJR$~\cite{BrillPeters2023} (any $\ell$-cohesive group whose members all have fewer than $\ell$ committee seats shares at least one candidate outside the committee), both $W$ and $H$ belong to $\EJR(A,12)$.
+\end{proof}
+
+\section{Single-Formula Isolation of $W$ and Proof of Theorem~\ref{thm:main}}
+
+The entire isolation proof reduces via palindromic symmetry to one explicit pairing formula $N' = B_r \cup S_i$ for rightward interior swaps.
+
+\begin{lemma}\label{lem:isolated}
+Every committee $W' \subseteq C$ with $|W'| = 12$ and $d(W,W') = 1$ violates $\EJR$ for $(A,12)$.
+\end{lemma}
+
+\begin{proof}
+Write $W' = (W \setminus \{w_j\}) \cup \{c\}$ with $j \in \{0,\dots,11\}$ and $c \in C \setminus W = H \setminus \{0,21\} \subseteq \{1,\dots,20\}$.
+
+If $j = 0$ ($w_0 = 0$), the $1$-cohesive boundary block $E_0$ ($|E_0| = 7$, common approval $\{0\}$) has $A_v \cap W' = \emptyset$ for every $v \in E_0$ since $0 \notin W'$ and $c \ge 1$. Symmetrically, if $j = 11$ ($w_{11} = 21$), the $1$-cohesive block $E_1$ witnesses an $\EJR$ violation since $21 \notin W'$ and $c \le 20$.
+
+Assume next that $1 \le j \le 10$ and $c > w_j$ (a rightward interior replacement). Set
+\[
+r = \left\lfloor \frac{j-1}{4} \right\rfloor \in \{0,1,2\} \qquad\text{and}\qquad i = \max(4r,\, j - 2) \in \{4r,\, 4r+1,\, 4r+2\},
+\]
+so that $4r + 1 \le j \le 4r + 4$, and consider $N' = B_r \cup S_i$. Since $B_r$ and $S_i$ are disjoint, $|N'| = 20 + 1 = 21 = 7 \cdot 3$, making $N'$ $3$-large. We verify that $N'$ is $3$-cohesive and that every voter in $N'$ receives fewer than $3$ seats in $W'$.
+
+First, to check $|J_r \cap K_i| \ge 3$, recall $J_r = [w_{4r}+1, w_{4r+3}-1]$ and $K_i = [w_i, w_{i+2}]$. If $i = 4r$, then $w_{4r} < w_{4r}+1 \le w_{4r+2} \le w_{4r+3}-1$, so $J_r \cap K_{4r} = [w_{4r}+1, w_{4r+2}]$ has cardinality $w_{4r+2} - w_{4r} = 3, 4, 4$ for $r = 0, 1, 2$. If $i = 4r+1$, then $w_{4r}+1 \le w_{4r+1} \le w_{4r+3}-1 < w_{4r+3}$, so $J_r \cap K_{4r+1} = [w_{4r+1}, w_{4r+3}-1]$ has cardinality $w_{4r+3} - w_{4r+1} = 4, 4, 3$ for $r = 0, 1, 2$. Finally, $i = 4r+2$ occurs only when $j = 4r+4 \le 10$ (so $r \in \{0,1\}$), where $w_{4r}+1 \le w_{4r+2} \le w_{4r+3}-1 < w_{4r+4}$ gives $J_r \cap K_{4r+2} = [w_{4r+2}, w_{4r+3}-1]$ of cardinality $w_{4r+3} - w_{4r+2} = 3$. Hence $N'$ is $3$-cohesive in all cases.
+
+Second, for the bridge voter in $S_i$, we have $j - 2 \le i \le j$ (as $4r \le j - 1 < j$), so $w_i \le w_j \le w_{i+2}$ and $w_j \in K_i \cap W = \{w_i, w_{i+1}, w_{i+2}\}$. We also have $c > w_{i+2}$: when $j \ge 4r + 2$, $i = j - 2$ gives $w_{i+2} = w_j < c$; when $j = 4r + 1$, $i = 4r$ gives $w_j \equiv 2 \pmod 4$ and $w_{i+2} = w_{4r+2} = w_j + 1 \in W$, so $c > w_j$ and $c \notin W$ force $c > w_j + 1 = w_{i+2}$. Therefore $c \notin K_i$, leaving $|K_i \cap W'| = |\{w_i, w_{i+1}, w_{i+2}\} \setminus \{w_j\}| = 2 < 3$.
+
+Third, for every heavy voter in $B_r$, recall $J_r \cap W = \{w_{4r+1}, w_{4r+2}\}$. If $j \in \{4r+1, 4r+2\}$, then removing $w_j$ reduces $|J_r \cap (W \setminus \{w_j\})|$ to $1$, so adding $c$ yields $|J_r \cap W'| \le 2 < 3$. Otherwise $j \in \{4r+3, 4r+4\}$, whence $c > w_j \ge w_{4r+3} > w_{4r+3} - 1 = \max J_r$, so $c \notin J_r$ and $|J_r \cap W'| \le |J_r \cap W| = 2 < 3$. In either case, $N'$ witnesses that $W' \notin \EJR(A,12)$.
+
+Finally, suppose $1 \le j \le 10$ and $c < w_j$ (a leftward interior replacement). Under the palindromic involutions $(\rho_N, \rho_C)$, the reflected committee $\rho_C(W') = (W \setminus \{w_{11-j}\}) \cup \{21 - c\}$ has $1 \le 11 - j \le 10$, $21 - c \in C \setminus W$, and $21 - c > 21 - w_j = w_{11-j}$. By the rightward case just proved, there exists a $3$-cohesive group $N' \subseteq N$ with $|A_u \cap \rho_C(W')| < 3$ for all $u \in N'$. By~\eqref{eq:palindrome}, the bijective image $\rho_N(N')$ has size $|\rho_N(N')| = 21$, common approval set $\rho_C(\bigcap_{u \in N'} A_u)$ of cardinality at least $3$, and $|A_{\rho_N(u)} \cap W'| = |A_u \cap \rho_C(W')| < 3$ for every $u \in N'$, so $W' \notin \EJR(A,12)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Proposition~\ref{prop:domain} and Lemma~\ref{lem:ejr}, the election $(A,12)$ lies in $\DUE \subsetneq \CI \cap \VI$, and $W, H$ are distinct committees in $\EJRp(A,12) \subseteq \EJR(A,12)$. Any single-swap path $W = W_0, W_1, \dots, W_t = H$ inside $\EJR(A,12)$ must have $t \ge 1$ (since $W \neq H$), forcing $W_1 \in \EJR(A,12)$ with $d(W,W_1) = 1$, which contradicts Lemma~\ref{lem:isolated}. Since $\EJRp(A,12) \subseteq \EJR(A,12)$, $W$ is isolated in both reconfiguration graphs.
+\end{proof}
+
+\section*{Verification and Acknowledgments}
+
+The language model Gemini 4 Neon did the heavy lifting on both the proof and the prose; the author claims no mastery of the subject. A computer-checked Lean proof of the main result is archived at \url{https://doi.org/10.5281/zenodo.24963007}.
+
+\begin{thebibliography}{5}
+
+\bibitem{AzizEtAl2017}
+H.~Aziz, M.~Brill, V.~Conitzer, E.~Elkind, R.~Freeman, and T.~Walsh,
+\emph{Justified representation in approval-based committee voting},
+Social Choice and Welfare \textbf{48} (2017), no.~2, 461--485.
+\href{https://doi.org/10.1007/s00355-016-1019-3}{doi:10.1007/s00355-016-1019-3}.
+
+\bibitem{BrillPeters2023}
+M.~Brill and J.~Peters,
+\emph{Robust and verifiable proportionality axioms for multiwinner voting},
+in \emph{Proceedings of the 24th ACM Conference on Economics and Computation (EC 2023)}, p.~301, 2023,
+\href{https://arxiv.org/abs/2302.01989}{arXiv:2302.01989}.
+
+\bibitem{ChenHatschkaSimola2024}
+J.~Chen, C.~Hatschka, and S.~Simola,
+\emph{Multi-winner reconfiguration},
+in \emph{Proceedings of the 38th Annual Conference on Neural Information Processing Systems (NeurIPS 2024)}, 2024.
+\href{https://doi.org/10.52202/079017-2728}{doi:10.52202/079017-2728}.
+
+\bibitem{DongEtAl2026}
+C.~Dong, F.~Frank, J.~Peters, and W.~Suksompong,
+\emph{Reconfiguring proportional committees},
+in \emph{Proceedings of the 40th AAAI Conference on Artificial Intelligence (AAAI 2026)}, Vol.~40, no.~20, pp.~16829--16837, 2026.
+\href{https://doi.org/10.1609/aaai.v40i20.38727}{doi:10.1609/aaai.v40i20.38727},
+\href{https://arxiv.org/abs/2504.15157}{arXiv:2504.15157}.
+
+\bibitem{ElkindLackner2015}
+E.~Elkind and M.~Lackner,
+\emph{Structure in dichotomous preferences},
+in \emph{Proceedings of the 24th International Joint Conference on Artificial Intelligence (IJCAI 2015)}, pp.~2019--2025, 2015,
+\href{https://arxiv.org/abs/1505.00341}{arXiv:1505.00341}.
+
+\end{thebibliography}
+
+\end{document}

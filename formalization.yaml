@@ -2,8 +2,8 @@
 version: "v0.4"
 
 project:
-  name: "EJR committees need not be connected on the CI and VI domains"
-  description: "Dong, Frank, Peters, and Suksompong (Reconfiguring Proportional Committees, AAAI 2026; arXiv:2504.15157) posed Open Question 5.5: are the EJR committees, under single-candidate exchanges, connected on the Candidate Interval (CI) domain or on the Voter Interval (VI) domain? We present an election with $n=84$ voters, $m=26$ candidates, and committee size $k=12$ on the $\\mathrm{CI}\\cap\\mathrm{VI}$ domain, with an EJR committee $W$ all of whose singl"
+  name: "Disconnected Extended Justified Representation Committees on Interval Domains"
+  description: "Dong, Frank, Peters, and Suksompong (AAAI 2026, Open Question 5.5) asked whether the single-swap reconfiguration graph of committees satisfying extended justified representation (EJR) is always connected on the candidate interval (CI) or voter interval (VI) domain. We answer this question in the negative for both domains simultaneously. Explicitly, we construct a palindromic approval election with 84 voters, 22 candidates, and committee size 12 that lies in Elkind and Lackner's strictly smaller dichotomous uniformly Euclidean domain (DUE ⊊ CI ∩ VI), together with two distinct EJR+ (hence EJR) committees W and H such that every single-swap neighbor of W violates EJR. Thus neither EJR(A, k) nor EJR+(A, k) is guaranteed to be connected on CI, VI, or DUE."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -12,31 +12,35 @@ project:
 
 classification:
   arxiv: ["cs.GT", "math.CO"]
-  msc2020: ["91B14", "05C99"]
+  msc2020: ["91B14", "05C40", "68R05"]
 
 sources:
-  - title: "EJR committees need not be connected on the CI and VI domains"
+  - title: "Disconnected Extended Justified Representation Committees on Interval Domains"
     authors:
       - "Linh V. H. Le"
     id: "url:https://github.com/linh-math-proofs/dong-frank-peters-suksompong-2504-15157-oq55"
     type: "original-proof"
-    location: "https://github.com/linh-math-proofs/dong-frank-peters-suksompong-2504-15157-oq55/blob/main/NOTE.pdf"
+    location: "https://github.com/linh-math-proofs/dong-frank-peters-suksompong-2504-15157-oq55/blob/main/RESEARCH_NOTE.pdf"
     relationship: "other"
-    note: "Accompanying mathematical note NOTE.pdf and 1-page proof-overview.pdf at repository root."
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
     license: "Apache-2.0"
-  - title: "Reconfiguring proportional committees"
-    authors: ["Chunheng Dong", "Frederik Frank", "Jannik Peters", "Warut Suksompong"]
+  - title: "Reconfiguring Proportional Committees"
+    authors:
+      - "Chris Dong"
+      - "Fabian Frank"
+      - "Jannik Peters"
+      - "Warut Suksompong"
     id: "arxiv:2504.15157"
     type: "paper"
     location: "https://arxiv.org/abs/2504.15157"
     relationship: "background"
-    note: "Poses Open Question 5.5."
+    note: "Proceedings of the 40th AAAI Conference on Artificial Intelligence (AAAI 2026), Vol. 40, No. 20, pp. 16829-16837 (doi:10.1609/aaai.v40i20.38727; full version arXiv:2504.15157), Section 5, Open Question 5.5 asks whether the set of EJR committees is connected on the CI or VI domain. Answered in the negative for both domains simultaneously."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Complete, sorry-free Lean 4 formalization verified with Comparator using standard axioms (propext, Classical.choice, Quot.sound)."
+  scope: "Proves main_target with answer_ci := false and answer_vi := false, establishing ¬ EJRConnectedOnCI ∧ ¬ EJRConnectedOnVI across all n > 0, 0 < k <= m, and all CI or VI approval profiles A : Fin n -> Finset (Fin m), via the explicit palindromic (n = 84, m = 26, k = 12) counterexample counterProfile in CI ∩ VI with isolated EJR committee commW and distinct EJR committee commH. Independently verified via math-check using only standard Lean axioms (propext, Quot.sound, Classical.choice)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -48,34 +52,34 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Claude (Anthropic)"
         - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
       framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "Lean 4.35.0 formalization verified with Comparator."
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Mechanically verified with lake build and Comparator."
+  notes: "The language model Gemini 4 Neon did the heavy lifting on the proof, simplification, formalization, and prose. The archived Lean proof of main_target (¬ EJRConnectedOnCI ∧ ¬ EJRConnectedOnVI via the 84-voter, 26-candidate counterexample) was independently verified via math-check using only standard axioms, and an independent Python script cross-checks CI, VI, EJR, and all 168 single-swap neighbors."
 
 fidelity:
-  divergences: "None."
+  divergences: "Three transparent differences between the archived Lean formalization and the Research Note: (1) The Lean formalization proves ¬ EJRConnectedOnCI ∧ ¬ EJRConnectedOnVI via the explicit 26-candidate counterexample counterProfile (n = 84, m = 26, k = 12), whereas the Research Note presents the compressed 22-candidate period-4 specialization obtained by deleting the four unrepresented candidates {2, 7, 18, 23} lying outside W ∪ H, which reduces the isolation proof from 168 swaps to a single closed formula plus palindromic reflection. (2) In Defs.lean, the l-large condition |N'| >= l * (n / k) is encoded exact-arithmetically as l * n <= k * |N'| and CI/VI are encoded via betweenness (proved equivalent to real division and closed-interval formulations in SanitySolution.lean). (3) The stronger domain containment A in DUE (via explicit radius-3 integer coordinates) and the stronger proportionality guarantee W, H in EJR+(A, 12) are proved analytically in prose in the Research Note and are not separately formalized in Solution.lean."
 
 review:
   status: "self-assessed"
   reviewers:
     - "Linh V. H. Le"
-  notes: "Verified against source paper and Lean specification."
+  notes: "Audited against the source problem statement and checked by Comparator."
 
 alignment:
   namespace: "DFPS2504"
   statements:
-    - source: "Poses Open Question 5.5."
+    - source: "Disconnected Extended Justified Representation Committees on Interval Domains"
       lean: "DFPS2504.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution.lean."
+      note: "Mechanically checked in Lean 4 via Comparator."
 
 acknowledgements: "Built on Lean 4 and Mathlib."
